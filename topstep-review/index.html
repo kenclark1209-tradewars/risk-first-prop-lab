@@ -255,6 +255,17 @@
     #dirWrap:not(.has-opt) table.dir thead th:nth-child(11){width:11%}
     #dirWrap:not(.has-opt) table.dir th:first-child,#dirWrap:not(.has-opt) table.dir td:first-child{padding-left:12px;padding-right:8px}
   }
+  /* ============ UX round 2026-11-30 — "(PropFirmMatch)" never splits mid-token ============
+     In the Directory's fixed layout the Max funding column was just too narrow for
+     "(PropFirmMatch)", so break-word split it ("(PropFirmMatc" / "h)"). The column
+     gets a wider share (Firm gives up the difference, shares still total 100%) and
+     its cells may only break at spaces — the value drops to "$400K" on one line and
+     "(PropFirmMatch)" whole on the next. Cell text is unchanged. */
+  @media (min-width:761px){
+    #dirWrap:not(.has-opt) table.dir thead th:nth-child(1){width:27%}
+    #dirWrap:not(.has-opt) table.dir thead th:nth-child(5){width:15%}
+    #dirWrap table.dir td:nth-child(5){overflow-wrap:normal}
+  }
   /* Directory: with the default columns the table fits, so the wrapper lets the
      thead stick directly under the sticky filter bar (76px + 161px). As soon as an
      optional column is switched on (.has-opt) the wrapper scrolls sideways again
@@ -595,6 +606,17 @@
   .planner-cta b{display:block;font-size:16px;font-family:"Archivo",sans-serif;margin-bottom:3px}
   .planner-cta span{font-size:14px;color:rgba(232,236,243,.75);line-height:1.5;display:block;max-width:520px}
   .planner-table{min-width:640px}
+  /* ============ UX round 2026-11-30 — day-by-day plan table fits its column ============
+     Desktop: the Challenge Pass Planner's day-by-day table was 764px inside its
+     ~730px output column (34px sideways scroll, "Max trades" clipped). It now drops
+     the 640px floor and lets its mono headers wrap, so all six columns fit the
+     column with no scroll and every header and value stays fully readable.
+     Scoped to the challenge-planner view; the simulator and true-cost tables keep
+     their existing frames. */
+  @media (min-width:761px){
+    [data-view="challenge-planner"] .planner-table{min-width:0}
+    [data-view="challenge-planner"] .planner-table th.num{white-space:normal}
+  }
   @media (max-width:960px){ .planner-grid{grid-template-columns:minmax(0,1fr)} .planner-form{position:static} }
 
   /* ============ Narrow phones (<=480px) — nothing wider than the viewport ============
@@ -2858,7 +2880,7 @@
 
 
       <h2 style="margin-top:40px">Unlisted firms — not vetted by PropFirmMatch (38)</h2>
-      <p>These 38 brands appear on PropFirmMatch's own <a href="https://propfirmmatch.com/unlisted-firms" target="_blank" rel="noopener">Unlisted firms page</a> (checked 18 Nov 2026): PropFirmMatch does not vet them, gives them no profile, no rating and no data. Status for every entry: <span class="statuschip st-pending">Unlisted — PropFirmMatch không niêm yết, không trình bày như quỹ mua được</span> (Unlisted — PropFirmMatch does not list them; not presented here as a firm you can buy). PropFirmMatch does <b>not</b> call these firms closed or scams, and neither does the Lab — “unlisted” means only that they sit outside PropFirmMatch's vetted directory. The Lab has no review, no score and no verified data for any of them.</p>
+      <p>These 38 brands appear on PropFirmMatch's own <a href="https://propfirmmatch.com/unlisted-firms" target="_blank" rel="noopener">Unlisted firms page</a> (checked 18 Nov 2026): PropFirmMatch does not vet them, gives them no profile, no rating and no data. Status for every entry: <span class="statuschip st-pending">Unlisted — PropFirmMatch does not list them; not presented here as a firm you can buy</span> (Unlisted — PropFirmMatch does not list them; not presented here as a firm you can buy). PropFirmMatch does <b>not</b> call these firms closed or scams, and neither does the Lab — “unlisted” means only that they sit outside PropFirmMatch's vetted directory. The Lab has no review, no score and no verified data for any of them.</p>
       <div class="tblwrap"><table aria-label="Unlisted firms — not vetted by PropFirmMatch" style="min-width:640px">
         <thead><tr><th>Firm</th><th>PropFirmMatch status</th><th>Lab status</th><th>Source</th></tr></thead>
         <tbody id="unlistedBody"></tbody>
@@ -6543,7 +6565,7 @@
   var UNLISTED = ["FundYourFX","Atlas Funded","Sure Leverage","Upcomers","TradeXProp","SFX Funded","Tribe Funded","TX3 Funding","OneFunded","AuraFunded","GetCryptoFunded","Equity Edge","WeMasterTrade","Nostro","1of1 Funding","Funding Frontier","Funded7","MyFxCapital","FundedSquad","AlphaPropTraders","Funder Pro","Syndicate Funded","FXCI","Dei Funded","FXRK","Forexive","Only Funds","MyFundedCapital","Inspire Funding","DNA Funded","Aeon Funded","Trade Amber","OFP Funding","FundedHive","MiFunder","RebelsFunding","Fundings4u","Alpine Funded"];
   var ub = document.getElementById("unlistedBody");
   if (ub) ub.innerHTML = UNLISTED.map(function(n){
-    return "<tr><td>" + firmLogoHTML(n) + "<b>" + n + "</b></td><td><span class=\"statuschip st-pending\">Unlisted — PropFirmMatch không niêm yết, không trình bày như quỹ mua được</span></td><td>Unverified — No Lab review, no score</td><td><a href=\"https://propfirmmatch.com/unlisted-firms\" target=\"_blank\" rel=\"noopener\">PropFirmMatch unlisted page ↗</a></td></tr>";
+    return "<tr><td>" + firmLogoHTML(n) + "<b>" + n + "</b></td><td><span class=\"statuschip st-pending\">Unlisted — PropFirmMatch does not list them; not presented here as a firm you can buy</span></td><td>Unverified — No Lab review, no score</td><td><a href=\"https://propfirmmatch.com/unlisted-firms\" target=\"_blank\" rel=\"noopener\">PropFirmMatch unlisted page ↗</a></td></tr>";
   }).join("");
 
   /* Directory rows gain Last updated / Next review from one place */
